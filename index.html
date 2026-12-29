@@ -791,25 +791,13 @@
                 `
                 : `
                   <label
-                    id="dropZone"
-                    class="flex flex-col items-center justify-center text-center ${
-                      item.ratio === '16:9' ? 'aspect-video' : 'aspect-[4/5]'
-                    } w-full bg-stone/60 border border-dashed border-ink/35 p-8 cursor-pointer hover:border-clay hover:bg-stone transition-colors"
-                  >
-                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-3">
-                      Local Video Preview
-                    </span>
-                    <p class="font-serif text-2xl sm:text-3xl text-ink mb-2">
-                      Drop or attach <span class="italic">MP4</span>
-                    </p>
-                    <p class="font-mono text-[11px] text-muted mb-6 break-all">
-                      ${item.file}
-                    </p>
-                    <span class="inline-block bg-ink text-paper font-mono text-[10px] uppercase tracking-[0.14em] px-5 py-2.5">
-                      Select Local File
-                    </span>
-                    <input type="file" accept="video/*" class="hidden" id="modalFileInput" />
-                  </label>
+                              <video
+            src="${encodeURIComponent(item.file)}"
+            controls
+            playsinline
+            class="w-full ${item.ratio === '16:9' ? 'aspect-video' : 'aspect-[4/5]'} bg-ink object-contain"
+          ></video>
+
                 `
             }
           </div>
