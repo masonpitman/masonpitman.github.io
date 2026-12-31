@@ -323,7 +323,10 @@
 
         <!-- Editorial Bottom-Border Form -->
         <div class="lg:col-span-7">
-         <form id="inquiryForm" action="https://formsubmit.co/masonpitmanugc@gmail.com" method="POST" class="space-y-8">
+                 <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-8">
+          <input type="hidden" name="access_key" value="7cd99f0e-f40e-460c-84be-47c1f591c355" />
+          <input type="hidden" name="subject" value="New UGC Inquiry — masonpitman.github.io" />
+          <input type="hidden" name="redirect" value="https://masonpitman.github.io/#contact" />
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
     <div>
       <label for="senderName" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-2">
@@ -951,5 +954,28 @@ document.addEventListener('play', (e) => {
   }
 }, true);
   </script>
+  <script>
+  const inquiryForm = document.getElementById('inquiryForm');
+  inquiryForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = inquiryForm.querySelector('button[type="submit"]');
+    const originalText = btn ? btn.textContent : '';
+    if (btn) btn.textContent = 'Sending...';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(inquiryForm),
+      });
+      if (!res.ok) throw new Error('Failed');
+      inquiryForm.reset();
+      if (btn) btn.textContent = 'Inquiry Sent ✓';
+    } catch {
+      if (btn) btn.textContent = 'Error — Email masonpitmanugc@gmail.com';
+    } finally {
+      setTimeout(() => { if (btn) btn.textContent = originalText; }, 4000);
+    }
+  });
+</script>
 </body>
 </html>
